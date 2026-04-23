@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { getProducts } from "../services/api";
 import type { Product } from "../types";
+import ProductCard from "../components/ProductCard";
 
-function Home(){
-    const [ products, setProducts] = useState<Product[]>([])
+function Home() {
+    const [products, setProducts] = useState<Product[]>([])
 
     useEffect(() => {
         async function loadProducts() {
@@ -16,18 +17,16 @@ function Home(){
         }
 
         loadProducts()
-    },[])
+    }, [])
 
     return (
         <div>
             <h1>Produtos</h1>
-
-            {products.map(product => (
-                <div key={product.id}>
-                    <h2>{product.title}</h2>
-                    <p>R$ {product.price}</p>
-                </div>
-            ))}
+            <div>
+                {products.map(product => (
+                    <ProductCard key={product.id} product={product} />
+                ))}
+            </div>
         </div>
     )
 }
