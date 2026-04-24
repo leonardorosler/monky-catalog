@@ -5,19 +5,26 @@ import ProductCard from "../components/ProductCard";
 
 function Home() {
     const [products, setProducts] = useState<Product[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
 
     useEffect(() => {
         async function loadProducts() {
             try {
                 const data = await getProducts()
                 setProducts(data)
-            } catch (error) {
-                console.error(error)
+            } catch (err) {
+                setError("Erro ao carregar produtos")
+            } finally {
+                setLoading(false)
             }
         }
 
         loadProducts()
     }, [])
+
+    if (loading) return <p>Carregando...</p>
+    if (error) return <p>{error}</p>
 
     return (
         <div>
